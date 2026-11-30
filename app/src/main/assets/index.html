@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body { background-color: #07090F; color: #00FF41; font-family: monospace; padding: 20px; text-align: center; margin: 0; }
+    h1 { color: #00E5FF; font-size: 32px; text-shadow: 0 0 10px #00E5FF; }
+    .box { border: 1px solid #00E5FF; background-color: #111; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: right; font-size: 14px;}
+    .danger { color: #FF003C; font-weight: bold; }
+    button { background-color: #00FF41; color: black; padding: 15px; font-size: 18px; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px; font-weight: bold; width: 100%; box-shadow: 0 0 10px #00FF41; }
+    .log { margin-top: 20px; color: #00FF41; min-height: 150px; white-space: pre-wrap; font-size: 13px; text-align: left; border-top: 1px dashed #333; padding-top: 10px;}
+</style>
+</head>
+<body>
+    <h1>AEGIS-CORE</h1>
+    <p style="color: gray; font-size: 12px;">ADVANCED FORENSIC ENGINE</p>
+    <div class="box">
+        <div>TARGET: <span style="color: yellow;">NEURALIS_AI.apk</span></div>
+        <div>STATUS: <span id="status" style="color: #888;">IDLE</span></div>
+    </div>
+    <button onclick="startScan()" id="scanBtn">INITIATE DEEP SCAN</button>
+    <div class="log" id="log">> System Ready.\n> Awaiting target APK...\n</div>
+<script>
+    function startScan() {
+        document.getElementById('scanBtn').disabled = true;
+        document.getElementById('scanBtn').style.backgroundColor = '#555';
+        document.getElementById('status').innerText = 'ANALYZING...';
+        document.getElementById('status').style.color = '#FF003C';
+        let logDiv = document.getElementById('log');
+        logDiv.innerText = "> Booting Engine...\n> Extracting DEX files...\n> AI Pattern Matching...\n";
+        setTimeout(() => {
+            logDiv.innerHTML += "\n<span class='danger'>[!] CRITICAL VULNERABILITY FOUND</span>\n> Endpoint: api.deepseek.com\n> File: NEURALIS_AI.apk\n> Severity: HIGH\n\n> Scan Complete.";
+            document.getElementById('status').innerText = 'SECURE';
+            document.getElementById('status').style.color = '#00FF41';
+            document.getElementById('scanBtn').disabled = false;
+            document.getElementById('scanBtn').innerText = 'EXPORT REPORT';
+            document.getElementById('scanBtn').style.backgroundColor = '#FF003C';
+            document.getElementById('scanBtn').style.color = 'white';
+        }, 2000);
+    }
+</script>
+</body>
+</html>

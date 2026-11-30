@@ -1,0 +1,12 @@
+apply plugin: 'com.android.application'
+android {
+    namespace 'com.deepseek.aegis'
+    compileSdk 33
+    defaultConfig {
+        applicationId "com.deepseek.aegis"
+        minSdk 24
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+    }
+}
